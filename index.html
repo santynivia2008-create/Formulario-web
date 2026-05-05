@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CodExperience</title>
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: white;
+      font-family: Arial;
+      text-align: center;
+      padding: 50px;
+    }
+
+    h1 {
+      font-size: 40px;
+    }
+
+    input {
+      display: block;
+      margin: 15px auto;
+      padding: 12px;
+      width: 250px;
+      border-radius: 10px;
+      border: none;
+    }
+
+    button {
+      padding: 12px 25px;
+      border-radius: 10px;
+      border: none;
+      background: #3b82f6;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #2563eb;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Formulario CodExperience</h1>
+
+  <input type="text" id="nombre" placeholder="Tu nombre">
+  <input type="email" id="correo" placeholder="Tu correo">
+
+  <button onclick="enviar()">Enviar</button>
+
+  <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBvJFHc4YP0vPu6TB3TQzvLn56a5ZO-usg",
+    authDomain: "codexperience-formulario.firebaseapp.com",
+    projectId: "codexperience-formulario",
+    storageBucket: "codexperience-formulario.firebasestorage.app",
+    messagingSenderId: "51075258060",
+    appId: "1:51075258060:web:e6d228b2c61c30c9085469",
+    measurementId: "G-6NWH621736"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  window.enviar = async function () {
+    let nombre = document.getElementById("nombre").value;
+    let correo = document.getElementById("correo").value;
+
+    if (nombre === "" || correo === "") {
+      alert("Completa todos los campos");
+      return;
+    }
+
+    try {
+      await addDoc(collection(db, "usuarios"), {
+        nombre: nombre,
+        correo: correo
+      });
+
+      alert("Datos guardados 🔥");
+    } catch (error) {
+      alert("Error al guardar");
+      console.error(error);
+    }
+  };
+</script>
+
+</body>
+</html>
